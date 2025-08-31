@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue Boutique - Premium Clothing & Jewelry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .feature-card {
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #000;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .product-image {
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        
+        .add-to-cart {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover .add-to-cart {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .filter-btn.active {
+            background-color: black;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-gray-800 hero-title">Vue Boutique</h1>
+                    </div>
+                    <div class="hidden md:ml-6 md:flex md:space-x-8">
+                        <a href="#" class="nav-link text-gray-900 px-3 py-2 text-sm font-medium">Home</a>
+                        <a href="#products" class="nav-link text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium">Products</a>
+                        <a href="#" class="nav-link text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium">About</a>
+                        <a href="#" class="nav-link text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <button id="startShoppingBtn" class="bg-black text-white px-6 py-2 rounded-full text-sm font-semibold hover:bg-gray-800 transition-colors">
+                        Start Shopping
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-r from-gray-50 to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-6 hero-title">
+                        Discover Your<br>Unique Style
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8">
+                        Premium clothing and exquisite jewelry collections crafted for the modern individual who values elegance and quality.
+                    </p>
+                    <button id="exploreCollectionBtn" class="bg-black text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-800 transition-colors flex items-center">
+                        Explore Collection
+                        <i class="fas fa-arrow-right ml-3"></i>
+                    </button>
+                </div>
+                <div class="relative">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/09e9397e-9df7-404e-8498-5198cb5ada16.png" alt="Stylish fashion model wearing elegant clothing and jewelry in a modern boutique setting" class="rounded-2xl shadow-2xl w-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'bg-gradient-to-br from-pink-100 to-purple-100 rounded-2xl h-full w-full flex items-center justify-center\'><div class=\'text-center p-8\'><i class=\'fas fa-image text-6xl text-gray-400 mb-4\'></i><p class=\'text-gray-600\'>Fashion showcase image</p></div></div>'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Fast Delivery Panel -->
+                <div class="feature-card bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-3xl shadow-lg">
+                    <div class="flex items-start mb-6">
+                        <div class="bg-blue-100 p-4 rounded-2xl mr-4">
+                            <i class="fas fa-shipping-fast text-3xl text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-2">Lightning Fast Delivery</h3>
+                            <p class="text-gray-600">We deliver your fashion pieces within 24-48 hours across major cities. Express shipping available for urgent orders.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-600">Average delivery time:</span>
+                            <span class="font-semibold text-blue-600">1-2 Days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Support Panel -->
+                <div class="feature-card bg-gradient-to-br from-green-50 to-teal-50 p-8 rounded-3xl shadow-lg">
+                    <div class="flex items-start mb-6">
+                        <div class="bg-green-100 p-4 rounded-2xl mr-4">
+                            <i class="fas fa-headset text-3xl text-green-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-2">24/7 Customer Support</h3>
+                            <p class="text-gray-600">Our dedicated support team is available around the clock, 7 days a week to assist you with any inquiries or concerns.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-600">Support availability:</span>
+                            <span class="font-semibold text-green-600">24/7 All Week</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4 hero-title">Our Premium Collection</h2>
+                <p class="text-xl text-gray-600">Discover our handpicked selection of clothing and jewelry</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex justify-center mb-12">
+                <div class="bg-white rounded-full p-1 shadow-lg">
+                    <button class="filter-btn active px-6 py-2 rounded-full text-sm font-medium" data-filter="all">All Products</button>
+                    <button class="filter-btn px-6 py-2 rounded-full text-sm font-medium" data-filter="clothing">Clothing</button>
+                    <button class="filter-btn px-6 py-2 rounded-full text-sm font-medium" data-filter="jewelry">Jewelry</button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Product 1 - Clothing -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg" data-category="clothing">
+                    <div class="relative overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4b5d3e6b-7a9a-4e2a-b5a8-3a7a5c3b2d1f.png" alt="Elegant silk evening dress with intricate embroidery and flowing silhouette" class="product-image w-full h-64 object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'bg-gradient-to-br from-blue-100 to-purple-100 h-64 flex items-center justify-center\'><div class=\'text-center\'><i class=\'fas fa-tshirt text-4xl text-gray-400 mb-2\'></i><p class=\'text-gray-600 text-sm\'>Evening Dress</p></div></div>'">
+                        <div class="add-to-cart absolute bottom-4 right-4">
+                            <button class="bg-black text-white p-3 rounded-full hover:bg-gray-800 transition-colors">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Silk Evening Dress</h3>
+                        <p class="text-gray-600 text-sm mb-3">Luxurious silk fabric with hand-embroidered details</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-gray-900">$189.99</span>
+                            <div class="flex items-center">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="text-sm text-gray-600 ml-2">4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 - Jewelry -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg" data-category="jewelry">
+                    <div class="relative overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7c8d9e0f-1a2b-3c4d-5e6f-7g8h9i0j1k2l.png" alt="Gold necklace with diamond pendant on black velvet background" class="product-image w-full h-64 object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'bg-gradient-to-br from-yellow-100 to-amber-100 h-64 flex items-center justify-center\'><div class=\'text-center\'><i class=\'fas fa-gem text-4xl text-gray-400 mb-2\'></i><p class=\'text-gray-600 text-sm\'>Diamond Necklace</p></div></div>'">
+                        <div class="add-to-cart absolute bottom-4 right-4">
+                            <button class="bg-black text-white p-3 rounded-full hover:bg-gray-800 transition-colors">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Diamond Pendant</h3>
+                        <p class="text-gray-600 text-sm mb-3">18K gold necklace with brilliant cut diamond</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-gray-900">$299.99</span>
+                            <div class="flex items-center">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-sm text-gray-600 ml-2">5.0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 - Clothing -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg" data-category="clothing">
+                    <div class="relative overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3m4n5o6p-7q8r-9s0t-1u2v-3w4x5y6z7a8b.png" alt="Modern casual blazer with tailored fit and contemporary design" class="product-image w-full h-64 object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'bg-gradient-to-br from-gray-100 to-blue-100 h-64 flex items-center justify-center\'><div class=\'text-center\'><i class=\'fas fa-vest text-4xl text-gray-400 mb-2\'></i><p class=\'text-gray-600 text-sm\'>Casual Blazer</p></div></div>'">
+                        <div class="add-to-cart absolute bottom-4 right-4">
+                            <button class="bg-black text-white p-3 rounded-full hover:bg-gray-800 transition-colors">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Tailored Blazer</h3>
+                        <p class="text-gray-600 text-sm mb-3">Premium wool blend with modern cut and fit</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-gray-900">$149.99</span>
+                            <div class="flex items-center">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-sm text-gray-600 ml-2">4.9</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 - Jewelry -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg" data-category="jewelry">
+                    <div class="relative overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9c0d1e2f-3g4h-5i6j-7k8l-9m0n1o2p3q4r.png" alt="Silver bracelet with gemstone accents and delicate chain design" class="product-image w-full h-64 object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'bg-gradient-to-br from-gray-100 to-blue-100 h-64 flex items-center justify-center\'><div class=\'text-center\'><i class=\'fas fa-ring text-4xl text-gray-400 mb-2\'></i><p class=\'text-gray-600 text-sm\'>Gemstone Bracelet</p></div></div>'">
+                        <div class="add-to-cart absolute bottom-4 right-4">
+                            <button class="bg-black text-white p-3 rounded-full hover:bg-gray-800 transition-colors">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Gemstone Bracelet</h3>
+                        <p class="text-gray-600 text-sm mb-3">Sterling silver with natural amethyst and topaz stones</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-gray-900">$89.99</span>
+                            <div class="flex items-center">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="text-sm text-gray-600 ml-2">4.7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 - Clothing -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg" data-category="clothing">
+                    <div class="relative overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5s6t7u8v-9w0x-1y2z-3a4b-5c6d7e8f9g0h.png" alt="Casual linen shirt with button-down collar and relaxed fit" class="product-image w-full h-64 object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'bg-gradient-to-br from-green-100 to-teal-100 h-64 flex items-center justify-center\'><div class=\'text-center\'><i class=\'fas fa-tshirt text-4xl text-gray-400 mb-2\'></i><p class=\'text-gray-600 text-sm\'>Linen Shirt</p></div></div>'">
+                        <div class="add-to-cart absolute bottom-4 right-4">
+                            <button class="bg-black text-white p-3 rounded-full hover:bg-gray-800 transition-colors">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Linen Button-Down</h3>
+                        <p class="text-gray-600 text-sm mb-3">Breathable linen fabric with premium buttons</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-gray-900">$79.99</span>
+                            <div class="flex items-center">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-sm text-gray-600 ml-2">4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 - Jewelry -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg" data-category="jewelry">
+                    <div class="relative overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1i2j3k4l-5m6n-7o8p-9q0r-1s2t3u4v5w6x.png" alt="Pearl earrings with gold setting and delicate design" class="product-image w-full h-64 object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'bg-gradient-to-br from-white to-gray-100 h-64 flex items-center justify-center\'><div class=\'text-center\'><i class=\'fas fa-gem text-4xl text-gray-400 mb-2\'></i><p class=\'text-gray-600 text-sm\'>Pearl Earrings</p></div></div>'">
+                        <div class="add-to-cart absolute bottom-4 right-4">
+                            <button class="bg-black text-white p-3 rounded-full hover:bg-gray-800 transition-colors">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Pearl Stud Earrings</h3>
+                        <p class="text-gray-600 text-sm mb-3">Freshwater pearls with 14K gold settings</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-gray-900">$129.99</span>
+                            <div class="flex items-center">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="text-sm text-gray-600 ml-2">4.6</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 - Clothing -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg" data-category="clothing">
+                    <div class="relative overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7y8z9a0b-1c2d-3e4f-5g6h-7i8j9k0l1m2n.png" alt="Designer denim jeans with premium wash and perfect fit" class="product-image w-full h-64 object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'bg-gradient-to-br from-blue-100 to-indigo-100 h-64 flex items-center justify-center\'><div class=\'text-center\'><i class=\'fas fa-tshirt text-4xl text-gray-400 mb-2\'></i><p class=\'text-gray-600 text-sm\'>Designer Jeans</p></div></div>'">
+                        <div class="add-to-cart absolute bottom-4 right-4">
+                            <button class="bg-black text-white p-3 rounded-full hover:bg-gray-800 transition-colors">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Premium Denim Jeans</h3>
+                        <p class="text-gray-600 text-sm mb-3">Designer fit with premium Italian denim</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-gray-900">$129.99</span>
+                            <div class="flex items-center">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-sm text-gray-600 ml-2">4.9</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 - Jewelry -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg" data-category="jewelry">
+                    <div class="relative overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2o3p4q5r-6s7t-8u9v-0w1x-2y3z4a5b6c7d.png" alt="Rose gold watch with mother of pearl dial and diamond accents" class="product-image w-full h-64 object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'bg-gradient-to-br from-pink-100 to-rose-100 h-64 flex items-center justify-center\'><div class=\'text-center\'><i class=\'fas fa-clock text-4xl text-gray-400 mb-2\'></i><p class=\'text-gray-600 text-sm\'>Luxury Watch</p></div></div>'">
+                        <div class="add-to-cart absolute bottom-4 right-4">
+                            <button class="bg-black text-white p-3 rounded-full hover:bg-gray-800 transition-colors">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Rose Gold Watch</h3>
+                        <p class="text-gray-600 text-sm mb-3">Swiss movement with diamond markers</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-gray-900">$399.99</span>
+                            <div class="flex items-center">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="text-sm text-gray-600 ml-2">4.7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Features -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4 hero-title">Why Choose Elegance Boutique?</h2>
+                <p class="text-xl text-gray-600">Experience premium shopping with exceptional service</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6">
+                    <div class="bg-pink-100 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-gem text-2xl text-pink-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Premium Quality</h3>
+                    <p class="text-gray-600">Handpicked collections from renowned designers and artisans</p>
+                </div>
+                
+                <div class="text-center p-6">
+                    <div class="bg-purple-100 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-undo text-2xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Easy Returns</h3>
+                    <p class="text-gray-600">30-day hassle-free return policy for all purchases</p>
+                </div>
+                
+                <div class="text-center p-6">
+                    <div class="bg-orange-100 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-2xl text-orange-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Secure Payment</h3>
+                    <p class="text-gray-600">Multiple secure payment options with encryption</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 hero-title">Elegance Boutique</h3>
+                    <p class="text-gray-400">Premium clothing and jewelry for the discerning individual.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="#products" class="text-gray-400 hover:text-white">Products</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Shipping Info</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Returns</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Size Guide</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p>Email: support@eleganceboutique.com</p>
+                        <p>Phone: +1 (555) 123-4567</p>
+                        <p>24/7 Customer Support</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2024 Elegance Boutique. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple navigation highlight
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('text-gray-900');
+                    link.classList.remove('text-gray-600', 'hover:text-gray-900');
+                }
+            });
+            
+            // Navigation to products section
+            const exploreBtn = document.getElementById('exploreCollectionBtn');
+            const startShoppingBtn = document.getElementById('startShoppingBtn');
+            
+            function scrollToProducts() {
+                const productsSection = document.getElementById('products');
+                if (productsSection) {
+                    const navHeight = document.querySelector('nav').offsetHeight;
+                    const targetPosition = productsSection.offsetTop - navHeight - 20;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+            
+            if (exploreBtn) {
+                exploreBtn.addEventListener('click', scrollToProducts);
+            }
+            
+            if (startShoppingBtn) {
+                startShoppingBtn.addEventListener('click', scrollToProducts);
+            }
+            
+            // Product filtering functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const productCards = document.querySelectorAll('.product-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    
+                    productCards.forEach(card => {
+                        if (filter === 'all') {
+                            card.style.display = 'block';
+                        } else {
+                            if (card.getAttribute('data-category') === filter) {
+                                card.style.display = 'block';
+                            } else {
+                                card.style.display = 'none';
+                            }
+                        }
+                    });
+                });
+            });
+            
+            // Add to cart functionality
+            const addToCartButtons = document.querySelectorAll('.add-to-cart button');
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const productName = this.closest('.product-card').querySelector('h3').textContent;
+                    alert(`Added "${productName}" to your cart!`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
